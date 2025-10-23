@@ -12,12 +12,10 @@ title Evils Fix ToKen Expired / Invalid Payload
 echo Evils Fix ToKen Expired / Invalid Payload - discord.gg/gta5rpvn (Coded by KayC)
 echo.
 echo Đang tắt set time zone automatically và sync now thời gian, chờ chút ...
-color D
-TIMEOUT /T 3
+color A
 
 powershell -command "Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\tzautoupdate' -Name 'Start' -Value 4"
 echo Đã tắt set time zone automatically
-TIMEOUT /T 3
 
 powershell -command "Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\w32time\Parameters' -Name 'Type' -Value 'NoSync'"
 
@@ -28,7 +26,6 @@ echo Đang thử đồng bộ hóa với máy chủ time.windows.com...
 w32tm /config /manualpeerlist:"time.windows.com,0x1" /syncfromflags:manual /reliable:YES /update
 w32tm /resync /nowait
 
-TIMEOUT /T 5
 w32tm /query /status | findstr /C:"Stratum" >nul
 if %errorlevel% neq 0 (
     echo Đồng bộ hóa với time.windows.com thất bại. Thử với máy chủ khác...
@@ -37,7 +34,6 @@ if %errorlevel% neq 0 (
     w32tm /config /manualpeerlist:"time.nist.gov,0x1" /syncfromflags:manual /reliable:YES /update
     w32tm /resync /nowait
 
-    TIMEOUT /T 5
     w32tm /query /status | findstr /C:"Stratum" >nul
     if %errorlevel% neq 0 (
         echo Đồng bộ hóa với time.nist.gov thất bại. Thử với máy chủ dự phòng...
@@ -48,7 +44,6 @@ if %errorlevel% neq 0 (
     )
 )
 
-TIMEOUT /T 5
 w32tm /query /status | findstr /C:"Stratum" >nul
 if %errorlevel% neq 0 (
     echo Đồng bộ hóa thời gian không thành công. Vui lòng kiểm tra kết nối mạng và cài đặt hệ thống.
@@ -58,8 +53,7 @@ if %errorlevel% neq 0 (
 )
 
 echo.
-echo Đang vào lại game ...
-TIMEOUT /T 3
-
-powershell -Command "Start-Process '%USERPROFILE%\AppData\Local\EVILS\EVILS.exe' -NoNewWindow"
+echo ✅ Đã fix thành công! Vào lại EVILS để chiến thôi ...
+pause
 exit
+
